@@ -1,0 +1,46 @@
+package com.stark.vms.model;
+
+import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+
+import java.time.LocalDate;
+
+@Entity
+@Table(name = "drivers")
+public class Driver {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @NotBlank(message = "Driver name is required")
+    @Column(nullable = false)
+    private String name;
+
+    @NotBlank(message = "License number is required")
+    @Column(name = "license_number", nullable = false, unique = true)
+    private String licenseNumber;
+
+    @NotBlank(message = "Phone is required")
+    @Column(nullable = false)
+    private String phone;
+
+    @Email(message = "Email is not valid")
+    private String email;
+
+    private LocalDate licenseExpiryDate;
+
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+    public String getLicenseNumber() { return licenseNumber; }
+    public void setLicenseNumber(String licenseNumber) { this.licenseNumber = licenseNumber; }
+    public String getPhone() { return phone; }
+    public void setPhone(String phone) { this.phone = phone; }
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+    public LocalDate getLicenseExpiryDate() { return licenseExpiryDate; }
+    public void setLicenseExpiryDate(LocalDate licenseExpiryDate) { this.licenseExpiryDate = licenseExpiryDate; }
+}

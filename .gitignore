@@ -1,0 +1,11 @@
+backend/target/
+backend/uploads/
+frontend/build/
+frontend/.dart_tool/
+frontend/.packages
+frontend/.flutter-plugins*
+frontend/pubspec.lock
+.idea/
+.vscode/
+*.iml
+.DS_Store
